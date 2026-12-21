@@ -4,21 +4,26 @@ backend:
   repo: dulzura-1/dulzura-blog
   branch: main
 
-site_url: https://dulzura.netlify.app
+site_url: https://dulzura-blog.netlify.app
+display_url: https://dulzura-blog.netlify.app
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
 collections:
   - name: "blog"
     label: "📝 Blog"
+    editor:
+      preview: false
     files:
       - name: "posts"
         label: "My posts"
         file: "content/posts.json"
         fields:
-          - label: "Posts (drag to reorder — the site shows newest dates first anyway)"
+          - label: "Posts"
+            label_singular: "post"
             name: "posts"
             widget: "list"
+            collapsed: true
             summary: "{{fields.date}} — {{fields.title}}"
             add_to_top: true
             fields:
@@ -38,12 +43,15 @@ collections:
 
   - name: "gallery"
     label: "📷 Photo gallery"
+    editor:
+      preview: false
     files:
       - name: "photos"
         label: "Through my lens"
         file: "content/photos.json"
         fields:
           - label: "Photos"
+            label_singular: "photo"
             name: "photos"
             widget: "list"
             summary: "{{fields.caption}} — {{fields.place}}"
@@ -55,12 +63,15 @@ collections:
 
   - name: "tracker"
     label: "✅ 2027 goals"
+    editor:
+      preview: false
     files:
       - name: "goals"
         label: "Goal tracker"
         file: "content/goals.json"
         fields:
           - label: "Goal groups"
+            label_singular: "goal group"
             name: "goals"
             widget: "list"
             summary: "{{fields.section}}"
@@ -74,6 +85,7 @@ collections:
                 display_fields: ["sections.*.name"]
                 value_field: "sections.*.id"
               - label: "Goals"
+                label_singular: "goal"
                 name: "items"
                 widget: "list"
                 summary: "{{fields.text}}"
@@ -83,6 +95,8 @@ collections:
 
   - name: "settings"
     label: "⚙️ Site settings"
+    editor:
+      preview: false
     files:
       - name: "site"
         label: "My info, sections & cards"
@@ -94,6 +108,28 @@ collections:
           - { label: "Instagram username (no @)", name: "instagram", widget: "string" }
           - { label: "Places line", name: "places", widget: "string", required: false }
           - { label: "About me", name: "about", widget: "text" }
+          - { label: "Small line above the big title", name: "eyebrow", widget: "string", required: false, hint: "leave empty for: ✦ a lifestyle blog · 2027" }
+          - { label: "Countdown line (before 2027)", name: "countdownText", widget: "string", required: false, hint: "leave empty for: until the main character era officially starts" }
+          - { label: "Year progress line (once it's 2027)", name: "yearText", widget: "string", required: false, hint: "shows after 'day X of the year.' — leave empty for: keep going." }
+          - { label: "Mood label", name: "moodLabel", widget: "string", required: false, hint: "leave empty for: today's mood:" }
+          - label: "Mood options"
+            name: "moods"
+            widget: "list"
+            required: false
+            hint: "leave empty to keep the original moods"
+            field: { label: "Mood", name: "mood", widget: "string" }
+          - label: "Top menu words"
+            name: "nav"
+            widget: "object"
+            required: false
+            collapsed: true
+            fields:
+              - { label: "sections", name: "sections", widget: "string", required: false }
+              - { label: "photos", name: "photos", widget: "string", required: false }
+              - { label: "posts", name: "posts", widget: "string", required: false }
+              - { label: "goals", name: "goals", widget: "string", required: false }
+              - { label: "pull a card", name: "card", widget: "string", required: false }
+              - { label: "about", name: "about", widget: "string", required: false }
           - label: "Default theme"
             name: "defaultTheme"
             widget: "select"
@@ -103,6 +139,7 @@ collections:
             widget: "list"
             field: { label: "Word", name: "word", widget: "string" }
           - label: "Life sections"
+            label_singular: "section"
             name: "sections"
             widget: "list"
             summary: "{{fields.emoji}} {{fields.name}}"
