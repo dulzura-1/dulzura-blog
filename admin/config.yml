@@ -1,0 +1,117 @@
+# GitHub repo this admin panel saves to
+backend:
+  name: github
+  repo: dulzura-1/dulzura-blog
+  branch: main
+
+site_url: https://dulzura.netlify.app
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "blog"
+    label: "📝 Blog"
+    files:
+      - name: "posts"
+        label: "My posts"
+        file: "content/posts.json"
+        fields:
+          - label: "Posts (drag to reorder — the site shows newest dates first anyway)"
+            name: "posts"
+            widget: "list"
+            summary: "{{fields.date}} — {{fields.title}}"
+            add_to_top: true
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Section"
+                name: "section"
+                widget: "relation"
+                collection: "settings"
+                file: "site"
+                search_fields: ["sections.*.name"]
+                display_fields: ["sections.*.name"]
+                value_field: "sections.*.id"
+              - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Mood", name: "mood", widget: "string", required: false }
+              - { label: "Cover photo (optional)", name: "image", widget: "image", required: false }
+              - { label: "Post", name: "text", widget: "text" }
+
+  - name: "gallery"
+    label: "📷 Photo gallery"
+    files:
+      - name: "photos"
+        label: "Through my lens"
+        file: "content/photos.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            summary: "{{fields.caption}} — {{fields.place}}"
+            add_to_top: true
+            fields:
+              - { label: "Photo", name: "image", widget: "image", required: false }
+              - { label: "Caption", name: "caption", widget: "string" }
+              - { label: "Place", name: "place", widget: "string", required: false }
+
+  - name: "tracker"
+    label: "✅ 2027 goals"
+    files:
+      - name: "goals"
+        label: "Goal tracker"
+        file: "content/goals.json"
+        fields:
+          - label: "Goal groups"
+            name: "goals"
+            widget: "list"
+            summary: "{{fields.section}}"
+            fields:
+              - label: "Section"
+                name: "section"
+                widget: "relation"
+                collection: "settings"
+                file: "site"
+                search_fields: ["sections.*.name"]
+                display_fields: ["sections.*.name"]
+                value_field: "sections.*.id"
+              - label: "Goals"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Goal", name: "text", widget: "string" }
+                  - { label: "Done?", name: "done", widget: "boolean", default: false }
+
+  - name: "settings"
+    label: "⚙️ Site settings"
+    files:
+      - name: "site"
+        label: "My info, sections & cards"
+        file: "content/site.json"
+        fields:
+          - { label: "Short name (top left)", name: "name", widget: "string" }
+          - { label: "Big title", name: "title", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Instagram username (no @)", name: "instagram", widget: "string" }
+          - { label: "Places line", name: "places", widget: "string", required: false }
+          - { label: "About me", name: "about", widget: "text" }
+          - label: "Default theme"
+            name: "defaultTheme"
+            widget: "select"
+            options: ["citylights", "goldenhour", "shoreline"]
+          - label: "Scrolling words"
+            name: "marquee"
+            widget: "list"
+            field: { label: "Word", name: "word", widget: "string" }
+          - label: "Life sections"
+            name: "sections"
+            widget: "list"
+            summary: "{{fields.emoji}} {{fields.name}}"
+            fields:
+              - { label: "Short id (lowercase, no spaces — don't change once used)", name: "id", widget: "string" }
+              - { label: "Emoji", name: "emoji", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Little description", name: "blurb", widget: "string" }
+          - label: "Pull-a-card affirmations"
+            name: "affirmations"
+            widget: "list"
+            field: { label: "Card", name: "card", widget: "string" }

@@ -1,0 +1,34 @@
+{
+  "photos": [
+    {
+      "image": "",
+      "caption": "city lights",
+      "place": "los angeles"
+    },
+    {
+      "image": "",
+      "caption": "riverfront at dusk",
+      "place": "detroit"
+    },
+    {
+      "image": "",
+      "caption": "golden hour",
+      "place": "the beach"
+    },
+    {
+      "image": "",
+      "caption": "D² + A²",
+      "place": "michigan"
+    },
+    {
+      "image": "",
+      "caption": "after dark",
+      "place": "downtown"
+    },
+    {
+      "image": "",
+      "caption": "home",
+      "place": "california"
+    }
+  ]
+}

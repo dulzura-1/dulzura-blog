@@ -1,0 +1,64 @@
+{
+  "name": "dulzura",
+  "title": "dulzura's 2027",
+  "tagline": "city lights, golden hours, and the year i become her.",
+  "instagram": "yfa_xx",
+  "about": "hi, i'm dulce. umich girl, future lawyer, and the friend who stops everyone to take a picture of the sky. this is my little corner of the internet for 2027 — the goals, the glow up, the views, all of it.",
+  "places": "los angeles ↔ michigan",
+  "defaultTheme": "citylights",
+  "marquee": [
+    "city lights",
+    "golden hour",
+    "becoming her",
+    "future lawyer",
+    "chase the light",
+    "study runs",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "glow",
+      "emoji": "🌅",
+      "name": "glow up",
+      "blurb": "health, workouts, sleep, feeling good"
+    },
+    {
+      "id": "career",
+      "emoji": "⚖️",
+      "name": "career & law",
+      "blurb": "graduation, jobs, paralegal classes, lsat grind"
+    },
+    {
+      "id": "home",
+      "emoji": "🏡",
+      "name": "home & family",
+      "blurb": "moving back home, sibling time, family stuff"
+    },
+    {
+      "id": "friends",
+      "emoji": "🌃",
+      "name": "friends & nights out",
+      "blurb": "study runs, food runs, memories"
+    },
+    {
+      "id": "lens",
+      "emoji": "📷",
+      "name": "through my lens",
+      "blurb": "sunsets, city lights, places i've been"
+    },
+    {
+      "id": "mind",
+      "emoji": "🌙",
+      "name": "mind & growth",
+      "blurb": "reading, journaling, news, becoming her"
+    }
+  ],
+  "affirmations": [
+    "you're not behind, you're on your own timeline.",
+    "future lawyer behavior: show up even when it's boring.",
+    "chase the light. literally and figuratively.",
+    "romanticize the little stuff.",
+    "discipline is just self-love with a planner.",
+    "the view is always worth the walk."
+  ]
+}

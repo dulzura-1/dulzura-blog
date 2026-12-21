@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="dulzura's 2027 — a lifestyle blog: goals, glow up, city lights and golden hours.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dulzura's 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- all content lives in /content and is edited at /admin -->
+
+<style>
+  :root { --r: 20px; }
+  [data-theme="citylights"] { --bg:#0b0e14; --bg2:#141a24; --ink:#f2ede6; --soft:#9aa3b2; --accent:#ffb454; --accent2:#ff7a45; --sky1:#1b2540; --sky2:#3a2f4a; --card:#121822; --line:#232c3b; }
+  [data-theme="goldenhour"] { --bg:#1a1420; --bg2:#251c2c; --ink:#fff3e6; --soft:#c9b3a8; --accent:#ffc46b; --accent2:#ff8a5c; --sky1:#4a5a85; --sky2:#e8a170; --card:#211a28; --line:#3a2d3e; }
+  [data-theme="shoreline"]  { --bg:#0a1424; --bg2:#10203a; --ink:#eaf2ff; --soft:#93a7c4; --accent:#ffcf70; --accent2:#7fb2ff; --sky1:#14335e; --sky2:#c98a52; --card:#0f1d33; --line:#1f3352; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Space Grotesk", system-ui, sans-serif; background: var(--bg); color: var(--ink);
+    line-height: 1.6; transition: background .5s, color .5s; overflow-x: hidden;
+  }
+  /* city-light bokeh behind everything */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+    background:
+      radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--accent) 35%, transparent) 0 3px, transparent 60px),
+      radial-gradient(circle at 82% 12%, color-mix(in srgb, var(--accent2) 30%, transparent) 0 2px, transparent 80px),
+      radial-gradient(circle at 70% 70%, color-mix(in srgb, var(--accent) 25%, transparent) 0 2px, transparent 90px),
+      radial-gradient(circle at 25% 85%, color-mix(in srgb, var(--accent2) 25%, transparent) 0 3px, transparent 70px),
+      radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 12%, transparent) 0 2px, transparent 120px);
+  }
+  h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 1.05; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+  nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 75%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
+  .logo { font-family: "Instrument Serif", serif; font-style: italic; font-size: 1.6rem; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .navlinks { display: flex; gap: 20px; font-size: .88rem; }
+  .navlinks a { text-decoration: none; color: var(--soft); }
+  .navlinks a:hover { color: var(--accent); }
+  .themes { display: flex; gap: 8px; align-items: center; }
+  .themes button { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; }
+  .themes button.on { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 760px) { .navlinks { display: none; } }
+
+  /* hero with dusk sky */
+  .hero { position: relative; padding: 90px 0 60px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 70%, var(--bg) 100%); opacity: .55;
+  }
+  .sun { position: absolute; right: 12%; bottom: 18%; width: 160px; height: 160px; border-radius: 50%; z-index: -1;
+         background: radial-gradient(circle, #fff3c4 0%, var(--accent) 35%, transparent 70%); filter: blur(6px);
+         animation: glow 6s ease-in-out infinite; }
+  @keyframes glow { 50% { transform: scale(1.12); opacity: .8; } }
+  .hero .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 840px) { .hero .wrap { grid-template-columns: 1fr; } .sun { right: -20px; top: 40px; } }
+  .eyebrow { font-size: .78rem; letter-spacing: .25em; color: var(--accent); text-transform: uppercase; }
+  .hero h1 { font-size: clamp(3.4rem, 9vw, 6.8rem); margin: 14px 0 10px; }
+  .hero h1 em { color: var(--accent); }
+  .hero p { color: var(--ink); opacity: .8; font-size: 1.15rem; max-width: 500px; }
+  .places { margin-top: 10px; font-size: .9rem; color: var(--soft); letter-spacing: .08em; }
+  .btns { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .btn { background: var(--accent); color: #1a1208; border: none; padding: 12px 22px; border-radius: 99px;
+         font: 700 .92rem "Space Grotesk"; cursor: pointer; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--accent); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+  .countdown { background: color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter: blur(8px);
+               border: 1px solid var(--line); border-radius: var(--r); padding: 28px;
+               box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .countdown .label { font-size: .75rem; color: var(--soft); letter-spacing: .2em; text-transform: uppercase; }
+  .countdown .big { font-family: "Instrument Serif"; font-size: 4.6rem; color: var(--accent); line-height: 1; margin: 10px 0 6px; }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 16px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 99px; transition: width .8s;
+           box-shadow: 0 0 12px var(--accent); }
+  .mood { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--soft); }
+  .mood select { font: inherit; background: var(--bg2); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; }
+
+  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap;
+             padding: 14px 0; font-family: "Instrument Serif"; font-style: italic; font-size: 1.35rem; color: var(--soft); }
+  .marquee div { display: inline-block; animation: slide 40s linear infinite; }
+  .marquee b { color: var(--accent); font-weight: 400; font-style: normal; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  section { padding: 80px 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+  .head h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); }
+  .head h2 em { color: var(--accent); }
+  .head p { color: var(--soft); font-size: .95rem; }
+
+  .lifegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+  .life { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 18px;
+          cursor: pointer; transition: transform .3s, border-color .3s, box-shadow .3s; text-align: left; font: inherit; color: inherit; }
+  .life:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 40px -24px var(--accent); }
+  .life .emo { font-size: 2rem; display: block; transition: transform .3s; }
+  .life:hover .emo { transform: scale(1.2); }
+  .life h3 { margin: 10px 0 4px; font-size: 1.4rem; }
+  .life p { font-size: .82rem; color: var(--soft); }
+  .life .mini { margin-top: 12px; font-size: .75rem; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+
+  /* gallery */
+  .gallery { columns: 3 260px; column-gap: 14px; }
+  .shot { break-inside: avoid; margin-bottom: 14px; border-radius: 16px; overflow: hidden; position: relative; cursor: pointer;
+          border: 1px solid var(--line); }
+  .shot img, .shot .ph { width: 100%; display: block; transition: transform .6s; }
+  .shot .ph { aspect-ratio: 4/5; }
+  .shot:nth-child(3n+2) .ph { aspect-ratio: 1/1; }
+  .shot:hover img, .shot:hover .ph { transform: scale(1.05); }
+  .shot figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px;
+                     background: linear-gradient(transparent, rgba(0,0,0,.75)); color: #fff; }
+  .shot figcaption b { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-size: 1.35rem; display: block; }
+  .shot figcaption span { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; opacity: .75; }
+  .ph1 { background: linear-gradient(180deg, #1b2a4a, #47344d 55%, #e0925a 85%, #2a1d16); }
+  .ph2 { background: radial-gradient(circle at 50% 85%, #ffd27a 0 3%, transparent 4%), linear-gradient(180deg, #5a6f9c, #c9a27c 60%, #3a2e36); }
+  .ph3 { background: radial-gradient(circle at 30% 70%, #ffcc66 0 1px, transparent 3px) 0 0/22px 18px, linear-gradient(180deg, #0b0f1c, #1c2238 60%, #362a2a); }
+  .ph4 { background: radial-gradient(circle at 60% 60%, #fff1b8 0 6%, #ffae4a 10%, transparent 25%), linear-gradient(180deg, #2c4874, #e39a5c 75%, #50311e); }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: transparent; color: var(--soft); padding: 7px 14px;
+          border-radius: 99px; cursor: pointer; font: 500 .84rem "Space Grotesk"; transition: all .2s; }
+  .chip:hover { color: var(--ink); }
+  .chip.on { background: var(--accent); color: #1a1208; border-color: var(--accent); }
+  .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .post { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px;
+          cursor: pointer; transition: transform .25s, border-color .25s; animation: pop .45s both; }
+  .post:hover { transform: translateY(-4px); border-color: var(--accent); }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px); } }
+  .post .meta { display: flex; justify-content: space-between; font-size: .75rem; color: var(--soft); letter-spacing: .06em; }
+  .post .tag { color: var(--accent); }
+  .post h3 { font-size: 1.8rem; margin: 14px 0 8px; }
+  .post p { color: var(--soft); font-size: .93rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .post .more { margin-top: 14px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .empty { color: var(--soft); padding: 30px; text-align: center; grid-column: 1/-1; }
+
+  .goals { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .goalgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .gcard { background: var(--card); border-radius: var(--r); padding: 22px; border: 1px solid var(--line); }
+  .gcard h3 { font-size: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .gcard h3 small { font-family: "Space Grotesk"; font-size: .78rem; color: var(--accent); }
+  .gcard .bar { margin: 10px 0 14px; }
+  .gcard label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; font-size: .92rem; }
+  .gcard input { accent-color: var(--accent); width: 17px; height: 17px; margin-top: 3px; flex-shrink: 0; }
+  .gcard label.done span { text-decoration: line-through; color: var(--soft); }
+
+  .pull { text-align: center; }
+  .tarot { width: 250px; height: 350px; margin: 30px auto 26px; perspective: 1000px; cursor: pointer; }
+  .tarot .inner { position: relative; width: 100%; height: 100%; transition: transform .8s; transform-style: preserve-3d; }
+  .tarot.flip .inner { transform: rotateY(180deg); }
+  .tarot .face { position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; display: grid;
+                 place-items: center; padding: 30px; border: 1px solid var(--line); }
+  .tarot .front { background: radial-gradient(circle at 50% 72%, #fff1b8 0 8%, var(--accent) 14%, transparent 34%),
+                              linear-gradient(180deg, var(--sky1), var(--sky2) 75%, #2a1d16);
+                  color: #fff; font-family: "Instrument Serif"; font-style: italic; font-size: 1.7rem; align-items: start; padding-top: 60px; }
+  .tarot .back { background: var(--card); transform: rotateY(180deg); font-family: "Instrument Serif"; font-style: italic; font-size: 1.6rem; }
+
+  .about { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 700px) { .about { grid-template-columns: 1fr; } }
+  .orb { width: 220px; height: 220px; border-radius: 50%;
+         background: radial-gradient(circle at 50% 70%, #fff1b8 0 10%, var(--accent) 22%, var(--accent2) 40%, var(--sky1) 75%);
+         box-shadow: 0 0 80px -10px var(--accent); animation: glow 7s ease-in-out infinite; }
+  .about p { font-size: 1.08rem; color: var(--soft); margin: 14px 0 22px; }
+
+  footer { text-align: center; padding: 44px 20px; color: var(--soft); font-size: .85rem; border-top: 1px solid var(--line); letter-spacing: .04em; }
+
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; place-items: center; z-index: 50; padding: 20px; backdrop-filter: blur(4px); }
+  .modal.open { display: grid; }
+  .modal .box { background: var(--card); color: var(--ink); max-width: 640px; width: 100%; border-radius: 24px; border: 1px solid var(--line);
+                padding: 36px; max-height: 85vh; overflow: auto; animation: pop .3s both; position: relative; }
+  .modal h2 { font-size: 2.6rem; margin: 12px 0; }
+  .modal p { white-space: pre-line; font-size: 1.02rem; color: var(--soft); }
+  .modal img, .modal .ph { width: 100%; border-radius: 14px; margin-bottom: 14px; }
+  .x { position: absolute; top: 14px; right: 16px; background: var(--bg2); border: 1px solid var(--line); width: 34px; height: 34px;
+       border-radius: 50%; cursor: pointer; color: var(--ink); z-index: 2; }
+
+  .spark { position: fixed; pointer-events: none; z-index: 99; width: 6px; height: 6px; border-radius: 50%;
+           background: var(--accent); box-shadow: 0 0 10px 2px var(--accent); animation: fly 1s ease-out forwards; }
+  @keyframes fly { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo"></a>
+    <div class="navlinks">
+      <a href="#life">sections</a><a href="#lens">photos</a><a href="#posts">posts</a><a href="#goals">goals</a><a href="#card">pull a card</a><a href="#about">about</a>
+    </div>
+    <div class="themes" aria-label="Change theme">
+      <button data-t="citylights" title="city lights" style="background:linear-gradient(135deg,#0b0e14,#ffb454)"></button>
+      <button data-t="goldenhour" title="golden hour" style="background:linear-gradient(135deg,#4a5a85,#e8a170)"></button>
+      <button data-t="shoreline"  title="shoreline"   style="background:linear-gradient(135deg,#14335e,#ffcf70)"></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="sun"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">✦ a lifestyle blog · 2027</span>
+      <h1 id="heroTitle"></h1>
+      <p id="tagline"></p>
+      <div class="places" id="places"></div>
+      <div class="btns">
+        <a class="btn" href="#posts">read the blog</a>
+        <a class="btn ghost" id="igBtn" target="_blank" rel="noopener">📸 @insta</a>
+      </div>
+    </div>
+    <div class="countdown">
+      <div class="label" id="cdLabel"></div>
+      <div class="big" id="cdBig"></div>
+      <div id="cdSub" style="color:var(--soft);font-size:.92rem"></div>
+      <div class="bar"><i id="cdBar"></i></div>
+      <div class="mood">today's mood:
+        <select id="moodPick">
+          <option>✨ main character</option><option>📚 locked in</option><option>🌅 chasing sunsets</option>
+          <option>☕ running on coffee</option><option>🌃 out tonight</option><option>🫠 surviving</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="marquee"><div id="marquee"></div></div>
+
+<section id="life">
+  <div class="wrap">
+    <div class="head"><div><h2>the sections of <em>my life</em></h2><p>tap one to see the posts</p></div></div>
+    <div class="lifegrid" id="lifegrid"></div>
+  </div>
+</section>
+
+<section id="lens" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head"><div><h2>through <em>my lens</em></h2><p>sunsets, city lights, and everywhere in between</p></div></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="posts" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head"><div><h2>latest <em>posts</em></h2><p>the diary, basically</p></div><div class="chips" id="chips"></div></div>
+    <div class="posts" id="postgrid"></div>
+  </div>
+</section>
+
+<section id="goals" class="goals">
+  <div class="wrap">
+    <div class="head"><div><h2>2027 <em>goal tracker</em></h2><p>updated as i go</p></div>
+      <div style="color:var(--accent);letter-spacing:.06em" id="totalPct"></div></div>
+    <div class="goalgrid" id="goalgrid"></div>
+  </div>
+</section>
+
+<section id="card" class="pull">
+  <div class="wrap">
+    <h2 style="font-size:clamp(2.4rem,5vw,3.4rem)">pull a card <em style="color:var(--accent)">for today</em></h2>
+    <p style="color:var(--soft)">tap it. trust the universe.</p>
+    <div class="tarot" id="tarot"><div class="inner">
+      <div class="face front">✦ tap me ✦</div>
+      <div class="face back" id="tarotText"></div>
+    </div></div>
+    <button class="btn ghost" id="again">pull another</button>
+  </div>
+</section>
+
+<section id="about" style="background:var(--bg2);border-top:1px solid var(--line)">
+  <div class="wrap about">
+    <div class="orb"></div>
+    <div>
+      <h2 style="font-size:3rem">about <em style="color:var(--accent)">me</em></h2>
+      <p id="aboutText"></p>
+      <a class="btn" id="igBtn2" target="_blank" rel="noopener">follow me on instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer id="foot"></footer>
+
+<div class="modal" id="modal"><div class="box">
+  <button class="x" id="closeM" aria-label="Close">✕</button>
+  <div id="mBody"></div>
+</div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = d => { const x = new Date(String(d).slice(0, 10) + "T12:00:00"); return isNaN(x) ? "" : x.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toLowerCase(); };
+const load = f => fetch("content/" + f + ".json?v=" + Date.now()).then(r => { if (!r.ok) throw r; return r.json(); });
+
+Promise.all(["site", "posts", "photos", "goals"].map(load)).then(([site, postsF, photosF, goalsF]) => {
+  const CONFIG = site, SECTIONS = site.sections || [], AFFIRMATIONS = site.affirmations || [];
+  const POSTS = (postsF.posts || []).slice().sort((x, y) => String(y.date).localeCompare(String(x.date)));
+  const PHOTOS = photosF.photos || [], GOALS = goalsF.goals || [];
+  const sec = id => SECTIONS.find(s => s.id === id) || { emoji: "✨", name: id || "" };
+
+  /* basics */
+  document.title = CONFIG.title;
+  $("#logo").innerHTML = esc(CONFIG.name) + "<span>.</span>";
+  $("#heroTitle").innerHTML = esc(CONFIG.title).replace("2027", "<em>2027</em>");
+  $("#tagline").textContent = CONFIG.tagline || "";
+  $("#places").textContent = CONFIG.places || "";
+  $("#aboutText").textContent = CONFIG.about || "";
+  const ig = "https://instagram.com/" + CONFIG.instagram;
+  $("#igBtn").href = ig; $("#igBtn").textContent = "📸 @" + CONFIG.instagram; $("#igBtn2").href = ig;
+  $("#foot").innerHTML = `${esc(CONFIG.name)} · ${esc(CONFIG.places)} · <a href="${ig}" target="_blank" rel="noopener">@${esc(CONFIG.instagram)}</a> · ${new Date().getFullYear()}`;
+  $("#marquee").innerHTML = (CONFIG.marquee || []).map(w => `${esc(w)} <b>✦</b> `).join("").repeat(6);
+
+  /* theme */
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t; store.set("theme", t);
+    document.querySelectorAll(".themes button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  }
+  document.querySelectorAll(".themes button").forEach(b => b.onclick = () => setTheme(b.dataset.t));
+  setTheme(store.get("theme", CONFIG.defaultTheme || "citylights"));
+
+  /* countdown / year progress */
+  function tick() {
+    const now = new Date(), y = now.getFullYear();
+    if (y < 2027) {
+      const days = Math.ceil((new Date(2027, 0, 1) - now) / 864e5);
+      $("#cdLabel").textContent = "countdown to 2027";
+      $("#cdBig").textContent = days + (days === 1 ? " day" : " days");
+      $("#cdSub").textContent = "until the main character era officially starts";
+      const start = new Date(2026, 11, 1);
+      $("#cdBar").style.width = Math.min(100, (now - start) / (new Date(2027, 0, 1) - start) * 100) + "%";
+    } else {
+      const start = new Date(y, 0, 1), end = new Date(y + 1, 0, 1);
+      const pct = (now - start) / (end - start) * 100;
+      $("#cdLabel").textContent = y + " progress";
+      $("#cdBig").textContent = pct.toFixed(1) + "%";
+      $("#cdSub").textContent = "day " + Math.ceil((now - start) / 864e5) + " of the year. keep going.";
+      $("#cdBar").style.width = pct + "%";
+    }
+  }
+  tick(); setInterval(tick, 60000);
+  const mp = $("#moodPick"); mp.value = store.get("mood", mp.value); mp.onchange = () => store.set("mood", mp.value);
+
+  /* life sections */
+  $("#lifegrid").innerHTML = SECTIONS.map(s => {
+    const n = POSTS.filter(p => p.section === s.id).length;
+    return `<button class="life" data-id="${esc(s.id)}"><span class="emo">${esc(s.emoji)}</span><h3>${esc(s.name)}</h3><p>${esc(s.blurb)}</p><div class="mini">${n} post${n === 1 ? "" : "s"} →</div></button>`;
+  }).join("");
+  document.querySelectorAll(".life").forEach(b => b.onclick = () => { filter(b.dataset.id); $("#posts").scrollIntoView(); });
+
+  /* gallery */
+  const phClass = i => "ph ph" + ((i % 4) + 1);
+  $("#gallery").innerHTML = PHOTOS.map((p, i) => `<figure class="shot" data-i="${i}">
+    ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.caption)}" loading="lazy">` : `<div class="${phClass(i)}"></div>`}
+    <figcaption><b>${esc(p.caption)}</b><span>${esc(p.place)}</span></figcaption></figure>`).join("");
+  document.querySelectorAll(".shot").forEach(el => el.onclick = () => {
+    const i = +el.dataset.i, p = PHOTOS[i];
+    openModal(`${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.caption)}">` : `<div class="${phClass(i)}" style="aspect-ratio:4/3"></div>`}
+      <h2>${esc(p.caption)}</h2><p>${esc(p.place)}</p>`);
+  });
+
+  /* posts + filters */
+  $("#chips").innerHTML = [`<button class="chip" data-id="all">all</button>`]
+    .concat(SECTIONS.map(s => `<button class="chip" data-id="${esc(s.id)}">${esc(s.emoji)} ${esc(s.name)}</button>`)).join("");
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => filter(c.dataset.id));
+  function filter(id) {
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.id === id));
+    const list = POSTS.filter(p => id === "all" || p.section === id);
+    $("#postgrid").innerHTML = list.length ? list.map((p, i) => {
+      const s = sec(p.section);
+      return `<article class="post" data-i="${POSTS.indexOf(p)}" style="animation-delay:${i * 70}ms">
+        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" style="width:calc(100% + 52px);margin:-26px -26px 18px;height:190px;object-fit:cover;border-radius:20px 20px 0 0;display:block">` : ""}
+        <div class="meta"><span class="tag">${esc(s.emoji)} ${esc(s.name)}</span><span>${fmt(p.date)}</span></div>
+        <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="more">read more →</div></article>`;
+    }).join("") : `<div class="empty">nothing here yet... coming soon 👀</div>`;
+    document.querySelectorAll(".post").forEach(el => el.onclick = () => {
+      const p = POSTS[el.dataset.i], s = sec(p.section);
+      openModal(`${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}
+        <div style="font-size:.8rem;color:var(--soft);letter-spacing:.06em">${esc(s.emoji)} ${esc(s.name)} · ${fmt(p.date)}${p.mood ? " · mood: " + esc(p.mood) : ""}</div>
+        <h2>${esc(p.title)}</h2><p>${esc(p.text)}</p>`);
+    });
+  }
+  filter("all");
+
+  /* goals (marked done in the admin panel, so everyone sees real progress) */
+  let all = 0, done = 0;
+  $("#goalgrid").innerHTML = GOALS.map(g => {
+    const s = sec(g.section), items = g.items || [], d = items.filter(x => x.done).length;
+    all += items.length; done += d;
+    return `<div class="gcard"><h3>${esc(s.emoji)} ${esc(s.name)}<small>${d}/${items.length}</small></h3>
+      <div class="bar"><i style="width:${items.length ? d / items.length * 100 : 0}%"></i></div>
+      ${items.map(x => `<label class="${x.done ? "done" : ""}"><input type="checkbox" disabled ${x.done ? "checked" : ""}><span>${esc(x.text)}</span></label>`).join("")}</div>`;
+  }).join("");
+  $("#totalPct").textContent = `${Math.round(done / Math.max(all, 1) * 100)}% of 2027 goals done`;
+
+  /* card pull */
+  let last = -1;
+  function pull() {
+    if (!AFFIRMATIONS.length) { $("#tarotText").textContent = "✦"; return; }
+    let i; do { i = Math.floor(Math.random() * AFFIRMATIONS.length); } while (i === last && AFFIRMATIONS.length > 1);
+    last = i; $("#tarotText").textContent = AFFIRMATIONS[i];
+  }
+  $("#tarot").onclick = () => { if (!$("#tarot").classList.contains("flip")) pull(); $("#tarot").classList.toggle("flip"); };
+  $("#again").onclick = () => { $("#tarot").classList.remove("flip"); setTimeout(() => { pull(); $("#tarot").classList.add("flip"); }, 450); };
+}).catch(() => {
+  $("#heroTitle").innerHTML = "loading<em>...</em>";
+  $("#tagline").textContent = "the content files couldn't load. if you opened this file straight from your computer, that's normal — it works once the site is online.";
+});
+
+function openModal(html) { $("#mBody").innerHTML = html; $("#modal").classList.add("open"); }
+const closeM = () => $("#modal").classList.remove("open");
+$("#closeM").onclick = closeM;
+$("#modal").onclick = e => { if (e.target.id === "modal") closeM(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
+
+/* glowing city-light sparks on click */
+function burst(x, y, n = 7) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span"); s.className = "spark";
+    s.style.left = x + "px"; s.style.top = y + "px";
+    s.style.setProperty("--dx", (Math.random() - .5) * 120 + "px");
+    s.style.setProperty("--dy", (Math.random() - .5) * 120 + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+document.addEventListener("click", e => burst(e.clientX, e.clientY));
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+  "goals": [
+    {
+      "section": "glow",
+      "items": [
+        {
+          "text": "move my body 4x a week",
+          "done": false
+        },
+        {
+          "text": "drink more water every day",
+          "done": false
+        },
+        {
+          "text": "sleep before 1am on weeknights",
+          "done": false
+        },
+        {
+          "text": "cook more meals at home",
+          "done": false
+        }
+      ]
+    },
+    {
+      "section": "career",
+      "items": [
+        {
+          "text": "graduate from umich 🎓",
+          "done": false
+        },
+        {
+          "text": "land a job in my field",
+          "done": false
+        },
+        {
+          "text": "finish my paralegal certificate",
+          "done": false
+        },
+        {
+          "text": "lock in an lsat study plan",
+          "done": false
+        },
+        {
+          "text": "apply to an international internship",
+          "done": false
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "items": [
+        {
+          "text": "move back home after graduation",
+          "done": false
+        },
+        {
+          "text": "plan a monthly sibling day",
+          "done": false
+        },
+        {
+          "text": "do one activity a month with my dad",
+          "done": false
+        }
+      ]
+    },
+    {
+      "section": "friends",
+      "items": [
+        {
+          "text": "weekly study run",
+          "done": false
+        },
+        {
+          "text": "try 12 new food spots",
+          "done": false
+        },
+        {
+          "text": "one trip with the girls",
+          "done": false
+        }
+      ]
+    },
+    {
+      "section": "lens",
+      "items": [
+        {
+          "text": "catch 12 sunsets",
+          "done": false
+        },
+        {
+          "text": "shoot a new city",
+          "done": false
+        },
+        {
+          "text": "post more on insta",
+          "done": false
+        }
+      ]
+    },
+    {
+      "section": "mind",
+      "items": [
+        {
+          "text": "read 12 books",
+          "done": false
+        },
+        {
+          "text": "keep up with the news daily",
+          "done": false
+        },
+        {
+          "text": "journal every sunday",
+          "done": false
+        }
+      ]
+    }
+  ]
+}
