@@ -1,64 +1,60 @@
 {
-  "name": "dulzura",
-  "title": "dulzura's 2027",
-  "tagline": "city lights, golden hours, and the year i become her.",
+  "name": "Dulzura",
+  "title": "Dulzura's 2027",
+  "tagline": "I didn't come this far just to come this far and not be happy - OVO - D.J -",
   "instagram": "yfa_xx",
-  "about": "hi, i'm dulce. umich girl, future lawyer, and the friend who stops everyone to take a picture of the sky. this is my little corner of the internet for 2027 — the goals, the glow up, the views, all of it.",
-  "places": "los angeles ↔ michigan",
+  "places": "Los Angeles, CA ↔ Ann Arbor, MI",
+  "about": "May you're neighbors respect you, trouble neglect you, angels protect you, and heaven accept you - OVO",
   "defaultTheme": "citylights",
   "marquee": [
-    "city lights",
-    "golden hour",
-    "becoming her",
-    "future lawyer",
-    "chase the light",
-    "study runs",
-    "2027"
+    "OVO",
+    "Rebrand",
+    "2027",
+    "Law",
+    "Dulzura"
   ],
   "sections": [
     {
-      "id": "glow",
-      "emoji": "🌅",
-      "name": "glow up",
-      "blurb": "health, workouts, sleep, feeling good"
+      "id": "Rebrand",
+      "emoji": "✨",
+      "name": "Routines",
+      "blurb": "Building the habits that build me ✧"
     },
     {
-      "id": "career",
+      "id": "Professional Path",
       "emoji": "⚖️",
-      "name": "career & law",
-      "blurb": "graduation, jobs, paralegal classes, lsat grind"
+      "name": "Law & Education",
+      "blurb": "Road from graduation to ;aw school"
     },
     {
-      "id": "home",
+      "id": "Home",
       "emoji": "🏡",
-      "name": "home & family",
-      "blurb": "moving back home, sibling time, family stuff"
+      "name": "Family + Duties",
+      "blurb": "Back home era"
     },
     {
-      "id": "friends",
+      "id": "Night's Out",
       "emoji": "🌃",
-      "name": "friends & nights out",
-      "blurb": "study runs, food runs, memories"
+      "name": "Out with Dulzura",
+      "blurb": "Living la vida loca"
     },
     {
-      "id": "lens",
+      "id": "Sights",
       "emoji": "📷",
-      "name": "through my lens",
-      "blurb": "sunsets, city lights, places i've been"
+      "name": "Through my Lens",
+      "blurb": "The eye of OVO"
     },
     {
-      "id": "mind",
+      "id": "2027 Blog",
       "emoji": "🌙",
-      "name": "mind & growth",
-      "blurb": "reading, journaling, news, becoming her"
+      "name": "Insights in the Mind",
+      "blurb": "Neva eva trip just peace happiness & love"
     }
   ],
   "affirmations": [
-    "you're not behind, you're on your own timeline.",
-    "future lawyer behavior: show up even when it's boring.",
-    "chase the light. literally and figuratively.",
-    "romanticize the little stuff.",
-    "discipline is just self-love with a planner.",
-    "the view is always worth the walk."
+    "You didn't come this far just to stop now. ",
+    "Outgrow who you were last year.",
+    "Even if the glow up is quiet. Do the work anyway.",
+    "Romanticize the little stuff."
   ]
 }
