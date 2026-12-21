@@ -1,34 +1,24 @@
 {
   "photos": [
     {
-      "image": "",
-      "caption": "city lights",
-      "place": "los angeles"
+      "image": "/images/uploads/screenshot-2026-12-21-at-2.05.58 pm.png",
+      "caption": "Hours in Silence",
+      "place": "Los Angeles, CA"
     },
     {
-      "image": "",
-      "caption": "riverfront at dusk",
-      "place": "detroit"
+      "image": "/images/uploads/screenshot-2026-12-21-at-2.13.40 pm.png",
+      "caption": "On Eminem grounds 🌃",
+      "place": "Detroit, MI"
     },
     {
-      "image": "",
-      "caption": "golden hour",
-      "place": "the beach"
+      "image": "/images/uploads/screenshot-2026-12-21-at-2.13.20 pm.png",
+      "caption": "Drakes Country",
+      "place": "Canada"
     },
     {
-      "image": "",
-      "caption": "D² + A²",
-      "place": "michigan"
-    },
-    {
-      "image": "",
-      "caption": "after dark",
-      "place": "downtown"
-    },
-    {
-      "image": "",
-      "caption": "home",
-      "place": "california"
+      "image": "/images/uploads/screenshot-2026-12-21-at-2.22.26 pm.png",
+      "caption": "North Campus",
+      "place": "Ann Arbor, MI"
     }
   ]
 }
