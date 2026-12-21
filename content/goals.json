@@ -4,19 +4,15 @@
       "section": "glow",
       "items": [
         {
-          "text": "move my body 4x a week",
+          "text": "Go on walks/hikes more consistently!",
           "done": false
         },
         {
-          "text": "drink more water every day",
+          "text": "Drink more water everyday!",
           "done": false
         },
         {
-          "text": "sleep before 1am on weeknights",
-          "done": false
-        },
-        {
-          "text": "cook more meals at home",
+          "text": "Cook more meals at home/ Learn to cook 5 meals!",
           "done": false
         }
       ]
@@ -25,23 +21,19 @@
       "section": "career",
       "items": [
         {
-          "text": "graduate from umich 🎓",
+          "text": "Graduate from UMICH 🎓",
           "done": false
         },
         {
-          "text": "land a job in my field",
+          "text": "Land a stable job in my field by August!",
           "done": false
         },
         {
-          "text": "finish my paralegal certificate",
+          "text": "Continue to pursue my Paralegal Certificate",
           "done": false
         },
         {
-          "text": "lock in an lsat study plan",
-          "done": false
-        },
-        {
-          "text": "apply to an international internship",
+          "text": "Apply to an International Internship by November 2027",
           "done": false
         }
       ]
@@ -50,16 +42,16 @@
       "section": "home",
       "items": [
         {
-          "text": "move back home after graduation",
+          "text": "Move back home after Graduation",
           "done": false
         },
         {
-          "text": "plan a monthly sibling day",
+          "text": "Plan a monthly sibling day + parents (Quality time w/ a budget)",
           "done": false
         },
         {
-          "text": "do one activity a month with my dad",
-          "done": false
+          "done": false,
+          "text": "Purchase a car buy the end of the year!"
         }
       ]
     },
@@ -67,15 +59,7 @@
       "section": "friends",
       "items": [
         {
-          "text": "weekly study run",
-          "done": false
-        },
-        {
-          "text": "try 12 new food spots",
-          "done": false
-        },
-        {
-          "text": "one trip with the girls",
+          "text": "Try new restaurants every month!",
           "done": false
         }
       ]
@@ -84,16 +68,16 @@
       "section": "lens",
       "items": [
         {
-          "text": "catch 12 sunsets",
+          "text": "Post more on Instagram",
           "done": false
         },
         {
-          "text": "shoot a new city",
+          "text": "Be consistently updating my blog + Journaling",
           "done": false
         },
         {
-          "text": "post more on insta",
-          "done": false
+          "done": false,
+          "text": "Be consistent with my personal maintenance"
         }
       ]
     },
@@ -101,15 +85,11 @@
       "section": "mind",
       "items": [
         {
-          "text": "read 12 books",
+          "text": "Read 1 book every month!",
           "done": false
         },
         {
-          "text": "keep up with the news daily",
-          "done": false
-        },
-        {
-          "text": "journal every sunday",
+          "text": "Keep up with the news daily: 30 minutes each morning",
           "done": false
         }
       ]
