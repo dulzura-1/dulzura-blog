@@ -190,7 +190,7 @@
   <div class="wrap">
     <a class="logo" href="#top" id="logo"></a>
     <div class="navlinks">
-      <a href="#life">sections</a><a href="#lens">photos</a><a href="#posts">posts</a><a href="#goals">goals</a><a href="#card">pull a card</a><a href="#about">about</a>
+      <a href="#life" id="nav1">sections</a><a href="#lens" id="nav2">photos</a><a href="#posts" id="nav3">posts</a><a href="#goals" id="nav4">goals</a><a href="#card" id="nav5">pull a card</a><a href="#about" id="nav6">about</a>
     </div>
     <div class="themes" aria-label="Change theme">
       <button data-t="citylights" title="city lights" style="background:linear-gradient(135deg,#0b0e14,#ffb454)"></button>
@@ -204,7 +204,7 @@
   <div class="sun"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">✦ a lifestyle blog · 2027</span>
+      <span class="eyebrow" id="eyebrow">✦ a lifestyle blog · 2027</span>
       <h1 id="heroTitle"></h1>
       <p id="tagline"></p>
       <div class="places" id="places"></div>
@@ -218,7 +218,7 @@
       <div class="big" id="cdBig"></div>
       <div id="cdSub" style="color:var(--soft);font-size:.92rem"></div>
       <div class="bar"><i id="cdBar"></i></div>
-      <div class="mood">today's mood:
+      <div class="mood"><span id="moodLabel">today's mood:</span>
         <select id="moodPick">
           <option>✨ main character</option><option>📚 locked in</option><option>🌅 chasing sunsets</option>
           <option>☕ running on coffee</option><option>🌃 out tonight</option><option>🫠 surviving</option>
@@ -316,6 +316,14 @@ Promise.all(["site", "posts", "photos", "goals"].map(load)).then(([site, postsF,
   $("#foot").innerHTML = `${esc(CONFIG.name)} · ${esc(CONFIG.places)} · <a href="${ig}" target="_blank" rel="noopener">@${esc(CONFIG.instagram)}</a> · ${new Date().getFullYear()}`;
   $("#marquee").innerHTML = (CONFIG.marquee || []).map(w => `${esc(w)} <b>✦</b> `).join("").repeat(6);
 
+  /* editable page text (falls back to the original wording if a box is left empty) */
+  const nav = CONFIG.nav || {};
+  [["nav1", nav.sections], ["nav2", nav.photos], ["nav3", nav.posts], ["nav4", nav.goals], ["nav5", nav.card], ["nav6", nav.about]]
+    .forEach(([id, t]) => { if (t) $("#" + id).textContent = t; });
+  if (CONFIG.eyebrow) $("#eyebrow").textContent = CONFIG.eyebrow;
+  if (CONFIG.moodLabel) $("#moodLabel").textContent = CONFIG.moodLabel;
+  if ((CONFIG.moods || []).length) $("#moodPick").innerHTML = CONFIG.moods.map(m => `<option>${esc(m)}</option>`).join("");
+
   /* theme */
   function setTheme(t) {
     document.documentElement.dataset.theme = t; store.set("theme", t);
@@ -331,7 +339,7 @@ Promise.all(["site", "posts", "photos", "goals"].map(load)).then(([site, postsF,
       const days = Math.ceil((new Date(2027, 0, 1) - now) / 864e5);
       $("#cdLabel").textContent = "countdown to 2027";
       $("#cdBig").textContent = days + (days === 1 ? " day" : " days");
-      $("#cdSub").textContent = "until the main character era officially starts";
+      $("#cdSub").textContent = CONFIG.countdownText || "until the main character era officially starts";
       const start = new Date(2026, 11, 1);
       $("#cdBar").style.width = Math.min(100, (now - start) / (new Date(2027, 0, 1) - start) * 100) + "%";
     } else {
@@ -339,12 +347,12 @@ Promise.all(["site", "posts", "photos", "goals"].map(load)).then(([site, postsF,
       const pct = (now - start) / (end - start) * 100;
       $("#cdLabel").textContent = y + " progress";
       $("#cdBig").textContent = pct.toFixed(1) + "%";
-      $("#cdSub").textContent = "day " + Math.ceil((now - start) / 864e5) + " of the year. keep going.";
+      $("#cdSub").textContent = "day " + Math.ceil((now - start) / 864e5) + " of the year. " + (CONFIG.yearText || "keep going.");
       $("#cdBar").style.width = pct + "%";
     }
   }
   tick(); setInterval(tick, 60000);
-  const mp = $("#moodPick"); mp.value = store.get("mood", mp.value); mp.onchange = () => store.set("mood", mp.value);
+  const mp = $("#moodPick"); const saved = store.get("mood", null); if (saved && [...mp.options].some(o => o.value === saved)) mp.value = saved; mp.onchange = () => store.set("mood", mp.value);
 
   /* life sections */
   $("#lifegrid").innerHTML = SECTIONS.map(s => {
